@@ -1,0 +1,25 @@
+name: CI-CD
+
+on: [push]
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Recuperer le code source
+        uses: actions/checkout@v4
+
+      - name: Installer .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restaurer les dependances
+        run: dotnet restore
+
+      - name: Compiler le projet
+        run: dotnet build --no-restore
+
+      - name: Executer les tests
+        run: dotnet test --no-build
