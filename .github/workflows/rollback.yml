@@ -1,0 +1,31 @@
+name: Rollback
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "SHA de la version a restaurer"
+        required: true
+        type: string
+
+jobs:
+  rollback:
+    runs-on: self-hosted
+
+    steps:
+      - name: Recuperer l'ancienne image
+        run: docker pull dev2033511/api-produits:${{ inputs.version }}
+
+      - name: Supprimer le conteneur actuel
+        run: docker rm -f api-produits || true
+
+      - name: Restaurer l'ancienne version
+        run: |
+          docker run -d \
+            --name api-produits \
+            --restart unless-stopped \
+            -p 80:8080 \
+            dev2033511/api-produits:${{ inputs.version }}
+
+      - name: Verifier le conteneur
+        run: docker ps
