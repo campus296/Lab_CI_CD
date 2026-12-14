@@ -67,5 +67,5 @@ jobs:
           docker run -d \
             --name api-produits \
             --restart unless-stopped \
-            -p 8080:8080 \
+            -p 80:8080 \
             dev2033511/api-produits:${{ github.sha }}
