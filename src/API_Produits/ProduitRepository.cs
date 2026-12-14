@@ -4,7 +4,7 @@ public class ProduitRepository
 {
     private readonly List<Produit> _produits =
     [
-        new Produit(1, "Clavier", 49.99m),
+        new Produit(1, "ClavierV2", 49.99m),
         new Produit(2, "Souris", 24.99m),
         new Produit(3, "Écran", 229.99m)
     ];
