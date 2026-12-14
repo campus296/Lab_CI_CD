@@ -49,3 +49,23 @@ jobs:
           tags: |
             ${{ secrets.DOCKERHUB_USERNAME }}/api-produits:latest
             ${{ secrets.DOCKERHUB_USERNAME }}/api-produits:${{ github.sha }}
+
+  deploy:
+    needs: docker
+    runs-on: self-hosted
+    if: github.ref == 'refs/heads/main'
+
+    steps:
+      - name: Telecharger la nouvelle image
+        run: docker pull dev2033511/api-produits:${{ github.sha }}
+
+      - name: Supprimer l'ancien conteneur
+        run: docker rm -f api-produits || true
+
+      - name: Deployer le nouveau conteneur
+        run: |
+          docker run -d \
+            --name api-produits \
+            --restart unless-stopped \
+            -p 8080:8080 \
+            dev2033511/api-produits:${{ github.sha }}
