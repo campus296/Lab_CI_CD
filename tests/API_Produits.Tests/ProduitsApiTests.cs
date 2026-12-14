@@ -43,7 +43,7 @@ public class ProduitsApiTests
 
         Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.OK));
         Assert.That(produit, Is.Not.Null);
-        Assert.That(produit!.Nom, Is.EqualTo("Clavier"));
+        Assert.That(produit!.Nom, Is.EqualTo("ClavierV2"));
         Assert.That(produit.Prix, Is.EqualTo(49.99m));
     }
 
